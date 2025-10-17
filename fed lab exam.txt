@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo Vite</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+import React from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App";
+import "./index.css";
+
+createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+import TodoApp from "./TodoApp";
+
+export default function App() {
+  return <TodoApp />;
+}
+import { useState } from "react";
+
+export default function TodoApp() {
+  const [task, setTask] = useState("");
+  const [tasks, setTasks] = useState([]);
+
+  const addTask = () => {
+    if (task.trim() === "") return;
+    setTasks(prev => [...prev, task.trim()]);
+    setTask("");
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") addTask();
+  };
+
+  const removeTask = (index) => {
+    setTasks(prev => prev.filter((_, i) => i !== index));
+  };
+
+  return (
+    <div style={{ textAlign: "center", marginTop: "50px" }}>
+      <h1>Ứng dụng Todo</h1>
+      <div>
+        <input
+          type="text"
+          placeholder="Nhập công việc..."
+          value={task}
+          onChange={(e) => setTask(e.target.value)}
+          onKeyDown={handleKeyDown}
+          style={{ padding: "10px", width: "260px", marginRight: "10px" }}
+        />
+        <button
+          onClick={addTask}
+          style={{
+            padding: "10px 15px",
+            backgroundColor: "#4CAF50",
+            color: "white",
+            border: "none",
+            borderRadius: "5px",
+            cursor: "pointer",
+          }}
+        >
+          Thêm
+        </button>
+      </div>
+
+      <ul style={{ listStyle: "none", padding: 0, marginTop: "20px" }}>
+        {tasks.map((t, index) => (
+          <li
+            key={index}
+            style={{
+              marginBottom: "10px",
+              background: "#f4f4f4",
+              padding: "10px",
+              borderRadius: "5px",
+              width: "360px",
+              margin: "auto",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
+          >
+            <span>{t}</span>
+            <button
+              onClick={() => removeTask(index)}
+              style={{
+                backgroundColor: "red",
+                color: "white",
+                border: "none",
+                borderRadius: "5px",
+                padding: "5px 10px",
+                cursor: "pointer",
+              }}
+            >
+              Xóa
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+body {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial;
+  background: #ffffff;
+  color: #111827;
+  margin: 0;
+  padding: 0;
+}
